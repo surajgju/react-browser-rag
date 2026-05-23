@@ -1,13 +1,13 @@
+import "dotenv/config"
 import express from "express"
 import cors from "cors"
 import { MongoClient } from "mongodb"
-
 const app = express()
 
 app.use(cors())
 app.use(express.json())
 
-const uri = process.env.MONGODB_URI || "mongodb+srv://raxonlab_db_user:qlZws3gDdzpdWYJA@cluster0.og9w9c3.mongodb.net/?appName=Cluster0"
+const uri = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_DB || "rag_system"
 
 if (!uri.startsWith("mongodb://") && !uri.startsWith("mongodb+srv://")) {
