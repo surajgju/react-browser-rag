@@ -1,4 +1,4 @@
-import interface VectorRecord {
+export interface VectorRecord {
   id: string
   text: string
   embedding: number[]

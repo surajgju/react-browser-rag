@@ -13,7 +13,8 @@ export async function initVectorStore() {
 
   index = new lib.HierarchicalNSW(
     "cosine",
-    DIMENSIONS
+    DIMENSIONS,
+    "index.hnsw"
   )
 
   index.initIndex(MAX_ELEMENTS)

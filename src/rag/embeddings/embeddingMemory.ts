@@ -16,7 +16,7 @@ class EmbeddingMemory {
     loading: false,
     retries: 0
   }
-  private readonly MAX_RETRIES = 5
+  public readonly MAX_RETRIES = 5
   private readonly RETRY_DELAY = 2000 // ms
 
   /**

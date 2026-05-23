@@ -14,7 +14,9 @@ env.useBrowserCache = false
 // Log all fetch requests for debugging
 const originalFetch = window.fetch
 window.fetch = async (...args) => {
-  const url = typeof args[0] === 'string' ? args[0] : args[0].url
+  const url = typeof args[0] === 'string' 
+    ? args[0] 
+    : (args[0] as any).url || (args[0] as any).href || ''
   if (url.includes('huggingface') || url.includes('onnx')) {
     console.log('[Fetch Debug] Requesting:', url)
   }
@@ -52,8 +54,6 @@ async function loadExtractor(retryCount: number = 0): Promise<any> {
       {
         // Use quantized version (smaller, faster)
         quantized: true,
-        // Don't use local files
-        local: false,
         // Optional: Add progress callback
         progress_callback: (progress: any) => {
           console.log(`Model loading progress:`, progress)
@@ -108,7 +108,7 @@ export async function getEmbedding(
     normalize: true
   })
 
-  const embedding = Array.from(output.data)
+  const embedding = Array.from(output.data) as number[]
   
   // Cache the result
   embeddingMemory.cacheEmbedding(text, embedding)
