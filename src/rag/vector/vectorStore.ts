@@ -17,7 +17,7 @@ export async function initVectorStore() {
     "index.hnsw"
   )
 
-  index.initIndex(MAX_ELEMENTS)
+  index.initIndex(MAX_ELEMENTS, 16, 200, 100)
 
   return index
 }
@@ -28,7 +28,7 @@ export async function addVector(
 ) {
   await initVectorStore()
 
-  index.addPoint(embedding, id)
+  index.addPoint(embedding, id, false)
 }
 
 export async function searchVector(
@@ -37,6 +37,6 @@ export async function searchVector(
 ) {
   await initVectorStore()
 
-  return index.searchKnn(embedding, k)
+  return index.searchKnn(embedding, k, undefined)
 }
 
